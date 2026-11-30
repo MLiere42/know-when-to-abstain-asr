@@ -1,0 +1,33 @@
+# Shared settings. Experiment configs override these keys.
+seed: 42
+model_name: openai/whisper-small
+language: en
+task: transcribe
+sampling_rate: 16000
+
+data:
+  torgo_root: data/torgo          # local path, never committed
+  manifest: data/manifests/torgo.csv
+  microphone: headMic             # headMic or arrayMic, to decide after inspecting the corpus
+  drop_non_lexical_prompts: true  # TORGO prompts that are image paths or instructions
+  max_duration_s: 30.0
+
+splits:
+  scheme: loso                    # leave-one-speaker-out over dysarthric speakers
+  n_calibration_speakers: 2       # dysarthric speakers held out for calibration in each fold
+  controls_in_train: true
+
+decoding:
+  num_beams: 5
+  max_new_tokens: 128
+  n_samples: 5                    # sampled decodes for the agreement score
+  sampling_temperature: 0.7
+
+selective:
+  loss: wer                       # per-utterance loss used for risk
+  loss_clip: 1.0                  # WER can exceed 1, clipped to keep the loss bounded
+  alpha: 0.2                      # target risk on accepted utterances
+  delta: 0.1                      # failure probability for the Learn-then-Test guarantee
+
+output_dir: outputs
+tracking: wandb                   # wandb, mlflow or none

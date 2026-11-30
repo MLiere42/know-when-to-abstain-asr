@@ -1,0 +1,4 @@
+extends: lora_decoder.yaml
+run_name: whisper-small-lora-enc-dec
+lora:
+  apply_to: encoder_decoder

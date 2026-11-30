@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Data (never commit TORGO audio or transcripts)
+data/
+*.wav
+*.flac
+*.mp3
+
+# Experiment outputs
+outputs/
+checkpoints/
+wandb/
+mlruns/
+*.safetensors
+*.bin
+*.pt

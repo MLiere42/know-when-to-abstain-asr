@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstain-asr"
+version = "0.1.0"
+description = "Selective prediction and conformal abstention for Whisper on dysarthric speech"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "jiwer>=3.0",
+]
+
+[project.optional-dependencies]
+asr = [
+    "torch>=2.1",
+    "torchaudio>=2.1",
+    "transformers>=4.40",
+    "peft>=0.10",
+    "accelerate>=0.30",
+    "datasets>=2.18",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "evaluate>=0.4",
+]
+tracking = ["wandb>=0.16"]
+analysis = ["matplotlib>=3.8", "seaborn>=0.13", "jupyter"]
+demo = ["gradio>=4.0"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

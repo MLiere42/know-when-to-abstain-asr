@@ -1,0 +1,170 @@
+[
+  {
+    "test_speaker": "F01",
+    "calibration": [
+      "F03",
+      "F04"
+    ],
+    "train": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "F03",
+    "calibration": [
+      "F04",
+      "M01"
+    ],
+    "train": [
+      "F01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "F04",
+    "calibration": [
+      "M01",
+      "M02"
+    ],
+    "train": [
+      "F01",
+      "F03",
+      "M03",
+      "M04",
+      "M05",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "M01",
+    "calibration": [
+      "M02",
+      "M03"
+    ],
+    "train": [
+      "F01",
+      "F03",
+      "F04",
+      "M04",
+      "M05",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "M02",
+    "calibration": [
+      "M03",
+      "M04"
+    ],
+    "train": [
+      "F01",
+      "F03",
+      "F04",
+      "M01",
+      "M05",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "M03",
+    "calibration": [
+      "M04",
+      "M05"
+    ],
+    "train": [
+      "F01",
+      "F03",
+      "F04",
+      "M01",
+      "M02",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "M04",
+    "calibration": [
+      "M05",
+      "F01"
+    ],
+    "train": [
+      "F03",
+      "F04",
+      "M01",
+      "M02",
+      "M03",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  },
+  {
+    "test_speaker": "M05",
+    "calibration": [
+      "F01",
+      "F03"
+    ],
+    "train": [
+      "F04",
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "FC01",
+      "FC02",
+      "FC03",
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04"
+    ]
+  }
+]

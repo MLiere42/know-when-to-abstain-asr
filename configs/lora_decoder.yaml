@@ -1,0 +1,16 @@
+extends: base.yaml
+run_name: whisper-small-lora-decoder
+finetune: lora
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+  apply_to: decoder               # decoder or encoder_decoder
+train:
+  learning_rate: 1.0e-3
+  batch_size: 16
+  grad_accum: 1
+  epochs: 5
+  warmup_ratio: 0.05
+  fp16: true
