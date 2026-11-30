@@ -28,7 +28,7 @@ asr = [
     "evaluate>=0.4",
 ]
 tracking = ["wandb>=0.16"]
-analysis = ["matplotlib>=3.8", "seaborn>=0.13", "jupyter"]
+analysis = ["matplotlib>=3.8", "seaborn>=0.13", "jupyter", "scikit-learn>=1.4"]
 demo = ["gradio>=4.0"]
 dev = ["pytest>=8.0", "ruff>=0.4"]
 

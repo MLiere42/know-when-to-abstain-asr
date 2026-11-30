@@ -15,11 +15,19 @@ from transformers import WhisperForConditionalGeneration, WhisperProcessor
 from .device import pick_device, pick_dtype
 
 
-def load_model(model_name: str, device_pref: str = "auto", precision: str = "auto", adapter=None):
+def load_model(
+    model_name: str,
+    device_pref: str = "auto",
+    precision: str = "auto",
+    adapter=None,
+    attn_implementation: str | None = None,
+):
+    """Load Whisper. attn_implementation="eager" is needed to get attention weights back."""
     device = pick_device(device_pref)
     dtype = pick_dtype(device, precision)
     processor = WhisperProcessor.from_pretrained(model_name)
-    model = WhisperForConditionalGeneration.from_pretrained(model_name, torch_dtype=dtype)
+    extra = {"attn_implementation": attn_implementation} if attn_implementation else {}
+    model = WhisperForConditionalGeneration.from_pretrained(model_name, torch_dtype=dtype, **extra)
     if adapter is not None:
         from peft import PeftModel
 
