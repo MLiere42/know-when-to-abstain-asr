@@ -51,6 +51,7 @@ def read_internals(
     dtype,
     heads: list[tuple[int, int]],
     hidden_layers: tuple[int, ...] = (4, 8, 12),
+    encoder_layers: tuple[int, ...] = (6, 9, 12),
 ) -> tuple[dict, dict]:
     """Return (scalar features, pooled hidden-state vectors) for one utterance."""
     language, task = cfg.get("language", "en"), cfg.get("task", "transcribe")
@@ -111,4 +112,11 @@ def read_internals(
         for layer in hidden_layers
     }
     vectors["decoder_last_layer_at_eot"] = hidden_states[-1][0, first_row + len(targets) - 1].float().cpu().numpy()
+
+    # Encoder activations, averaged over the frames that contain the recording only.
+    # Averaging over all 1500 frames would mostly measure how much padding there is.
+    encoder_states = out.encoder_hidden_states  # embeddings, then one entry per encoder layer
+    for layer in encoder_layers:
+        voice_frames = encoder_states[layer][0, :audio_frames]
+        vectors[f"encoder_layer{layer}_voice_mean"] = voice_frames.float().mean(dim=0).cpu().numpy()
     return scalars, vectors
