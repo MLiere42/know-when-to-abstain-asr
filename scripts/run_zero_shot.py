@@ -19,6 +19,7 @@ from transformers.utils import logging as hf_logging
 from abstain_asr.config import load_config
 from abstain_asr.data.torgo import HF_DATASET, manifest_from_hf, select_mic
 from abstain_asr.metrics import utterance_cer, utterance_wer
+from abstain_asr.text_norm import whisper_normalize
 from abstain_asr.transcribe import load_model, transcribe_batch
 
 
@@ -73,8 +74,8 @@ def main():
     print()
 
     pred = pd.DataFrame(rows)
-    pred["wer"] = [utterance_wer(r, h) for r, h in zip(pred.ref, pred.hyp)]
-    pred["cer"] = [utterance_cer(r, h) for r, h in zip(pred.ref, pred.hyp)]
+    pred["wer"] = [utterance_wer(r, h, normalizer=whisper_normalize) for r, h in zip(pred.ref, pred.hyp)]
+    pred["cer"] = [utterance_cer(r, h, normalizer=whisper_normalize) for r, h in zip(pred.ref, pred.hyp)]
     pred.to_parquet(out_dir / f"{args.out_name}.parquet", index=False)
 
     print(pred.groupby(["group", "severity"])[["wer", "cer"]].mean().round(3))

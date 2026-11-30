@@ -24,11 +24,19 @@ def risk_coverage_curve(scores, losses) -> RiskCoverage:
     l = np.asarray(losses, dtype=float)
     if s.shape != l.shape or s.ndim != 1 or s.size == 0:
         raise ValueError("scores and losses must be non-empty 1-D arrays of equal length")
-    # Stable sort so that ties keep a deterministic order.
     order = np.argsort(-s, kind="stable")
-    cum = np.cumsum(l[order])
+    s_sorted, l_sorted = s[order], l[order]
+
+    # Utterances with the same score cannot be ordered among themselves. Replacing each loss
+    # by the mean loss of its tie group gives the expected curve under random tie-breaking.
+    # Without this, ties follow the file order and the curve reflects how the data is sorted.
+    new_group = np.r_[True, s_sorted[1:] != s_sorted[:-1]]
+    group_id = np.cumsum(new_group) - 1
+    group_mean = np.bincount(group_id, weights=l_sorted) / np.bincount(group_id)
+    cum = np.cumsum(group_mean[group_id])
+
     k = np.arange(1, s.size + 1)
-    return RiskCoverage(coverage=k / s.size, risk=cum / k, thresholds=s[order])
+    return RiskCoverage(coverage=k / s.size, risk=cum / k, thresholds=s_sorted)
 
 
 def aurc(scores, losses) -> float:
