@@ -13,4 +13,4 @@ train:
   grad_accum: 1
   epochs: 5
   warmup_ratio: 0.05
-  fp16: true
+  precision: auto                # fp16 on CUDA, fp32 on MPS until mixed precision is tested there

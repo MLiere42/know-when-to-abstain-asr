@@ -4,6 +4,7 @@ model_name: openai/whisper-small
 language: en
 task: transcribe
 sampling_rate: 16000
+device: auto                      # auto picks cuda, then mps (Apple Silicon), then cpu
 
 data:
   torgo_root: data/torgo          # local path, never committed
